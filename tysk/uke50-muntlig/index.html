@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tysk: Sprechen</title>
+<style>
+:root{
+  --bg:#f5f3ff; --card:#ffffff; --ink:#1f1b3a; --muted:#6b6790; --line:#e4e0f5; --chip:#efeafe;
+  --brand:#6c4cf1; --brand-ink:#ffffff; --accent:#ff8a3d; --mic:#e0384b;
+  --ok:#14874a; --okbg:#e3f6ea; --bad:#c93a3a; --badbg:#fde9e9; --near:#b45309; --nearbg:#fff4e5;
+  --shadow:0 2px 0 rgba(31,27,58,.08), 0 8px 24px rgba(31,27,58,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14122a; --card:#1f1c3b; --ink:#f1efff; --muted:#a8a3cc; --line:#34305a; --chip:#2c2852;
+    --brand:#8f74ff; --brand-ink:#ffffff; --accent:#ff9b57; --mic:#ff5a6b;
+    --ok:#46d68a; --okbg:#173a28; --bad:#ff7070; --badbg:#3d1d24; --near:#ffb35c; --nearbg:#3a2a14;
+    --shadow:0 2px 0 rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+#app{max-width:640px;margin:0 auto;padding:12px 16px calc(40px + env(safe-area-inset-bottom))}
+h1,h2,h3{line-height:1.2;margin:0}
+h2.sec{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:24px 0 10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+.muted{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:14px;padding:13px 18px;font-weight:700;background:var(--chip);color:var(--ink);min-height:50px;flex:1 1 auto}
+.btn.primary{background:var(--brand);color:var(--brand-ink);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.btn.primary:active{transform:translateY(2px);box-shadow:none}
+.btn.ghost{background:transparent;border:2px solid var(--line)}
+.icon{border:0;background:var(--chip);border-radius:12px;width:44px;height:44px;font-size:20px;display:grid;place-items:center;flex:none;text-decoration:none;color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.brand{font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px}
+.lvl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lvlnum{font-size:26px;font-weight:800}
+.rank{font-weight:700;color:var(--brand)}
+.bar{height:12px;background:var(--chip);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:99px;transition:width .5s}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{background:var(--chip);border-radius:99px;padding:5px 11px;font-size:14px;font-weight:600}
+.big-start{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:20px;padding:18px;background:linear-gradient(135deg,var(--brand),#9b6cff);color:#fff;box-shadow:var(--shadow);margin-top:14px}
+.big-start .em{font-size:40px}
+.big-start b{font-size:20px;display:block}
+.big-start small{opacity:.9;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.topic{display:grid;gap:4px;text-align:left;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.topic .em{font-size:28px}
+.topic b{font-size:17px}
+.topic small{color:var(--muted);font-size:13px}
+.topic .bar{height:7px;margin-top:4px}
+.tag-gr{display:inline-block;font-size:11px;font-weight:700;color:var(--near);background:var(--nearbg);border-radius:6px;padding:1px 6px;margin-top:2px;width:max-content}
+details.info{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+details.info summary{font-weight:700;cursor:pointer}
+details.info p,details.info li{font-size:15px}
+.set{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border-bottom:0}
+.switch{width:52px;height:30px;border-radius:99px;border:0;background:var(--line);position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.switch.on{background:var(--brand)}
+.switch.on::after{left:25px}
+footer{margin-top:24px;text-align:center;font-size:13px;color:var(--muted)}
+/* økt */
+.sbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sbar .bar{flex:1;margin:0}
+.combo{font-weight:800;min-width:48px;text-align:right;font-size:15px}
+.combo.on{color:var(--accent)}
+.part{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;display:flex;justify-content:space-between}
+.label{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:4px 10px;border-radius:99px;background:var(--chip);margin-bottom:10px}
+.label.you{background:var(--nearbg);color:var(--near)}
+.bubble{display:flex;gap:10px;align-items:flex-start;margin:6px 0 4px}
+.bubble .av{font-size:30px;line-height:1}
+.bubble .tx{background:var(--chip);border-radius:4px 18px 18px 18px;padding:10px 14px;font-size:22px;font-weight:800;flex:1}
+.bubble .tx.hid{color:transparent;text-shadow:0 0 14px var(--muted);user-select:none}
+.bubble.me{flex-direction:row-reverse}
+.bubble.me .tx{border-radius:18px 4px 18px 18px;background:var(--brand);color:#fff;font-size:19px;font-weight:700}
+.noline{font-size:15px;color:var(--muted);margin:2px 0 0 40px}
+.task-no{font-size:22px;font-weight:800;margin:4px 0 6px}
+.mini{border:0;background:none;color:var(--brand);font-weight:700;font-size:15px;padding:6px 0;text-decoration:underline}
+.scene{margin:10px 0 6px;border-radius:16px;background:var(--bg);border:1px solid var(--line);padding:14px;display:flex;justify-content:center;align-items:flex-end;gap:22px;min-height:120px;flex-wrap:wrap;position:relative}
+.scene .it{display:flex;flex-direction:column;align-items:center;gap:4px}
+.scene .it span.e{font-size:56px;line-height:1}
+.scene .it small{font-size:13px;color:var(--muted);font-weight:600}
+.scene.col{flex-direction:column;align-items:center;gap:6px}
+.scene .wx{font-size:90px;line-height:1}
+.scene .wxt{position:absolute;top:10px;left:12px;font-weight:800;background:var(--card);border-radius:8px;padding:2px 8px;font-size:15px}
+.scene .floor{position:absolute;left:10px;right:10px;bottom:30px;border-bottom:3px solid var(--line)}
+.room{width:100%;max-width:300px;height:180px;border:3px solid var(--line);border-radius:6px;position:relative;background:var(--card)}
+.room span{position:absolute;font-size:38px}
+.tp{background:var(--card);border-radius:12px;border:1px solid var(--line);min-width:200px;overflow:hidden}
+.tp b{display:block;background:var(--brand);color:#fff;padding:6px 12px}
+.tp div{padding:6px 12px;border-top:1px solid var(--line);font-weight:600}
+/* mikrofon */
+.micwrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
+.mic{width:92px;height:92px;border-radius:50%;border:0;background:var(--mic);color:#fff;font-size:40px;box-shadow:0 4px 0 rgba(0,0,0,.2);display:grid;place-items:center}
+.mic:active{transform:translateY(3px);box-shadow:none}
+.mic.on{animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,56,75,.55)}70%{box-shadow:0 0 0 22px rgba(224,56,75,0)}100%{box-shadow:0 0 0 0 rgba(224,56,75,0)}}
+.miclbl{font-weight:700;color:var(--muted);font-size:15px;text-align:center}
+.live{min-height:28px;font-size:19px;font-weight:600;text-align:center;color:var(--ink)}
+.typebox{display:flex;gap:8px;margin-top:12px}
+.typebox input{flex:1;font:inherit;font-size:19px;padding:11px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+.typebox input:focus{outline:none;border-color:var(--brand)}
+.typebox .btn{flex:none}
+.fb{margin-top:14px;border-radius:16px;padding:14px;font-size:16px}
+.fb.ok{background:var(--okbg)}
+.fb.near{background:var(--nearbg)}
+.fb.bad{background:var(--badbg)}
+.fb h3{font-size:20px;margin-bottom:6px}
+.fb.ok h3{color:var(--ok)} .fb.near h3{color:var(--near)} .fb.bad h3{color:var(--bad)}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.fb li{margin:3px 0}
+.heard{font-style:italic}
+.ex{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:700;font-size:18px}
+.ex button{border:0;background:var(--card);border-radius:10px;width:40px;height:40px;font-size:18px;flex:none}
+.pop{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);font-size:64px;pointer-events:none;animation:pop .9s ease-out forwards;z-index:9}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
+.warn{background:var(--nearbg);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:12px}
+.medals{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.medal{font-size:14px;font-weight:700;background:var(--chip);border-radius:12px;padding:6px 10px}
+.medal.off{opacity:.4}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.sum div{background:var(--chip);border-radius:14px;padding:10px;text-align:center}
+.sum b{display:block;font-size:24px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="innhold.js"></script>
+<script>
+'use strict';
+const C = window.MUNTLIG, KEY = C.lagringsnokkel;
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for(let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+
+/* ===================== LAGRING (samme format som de andre appene) ===================== */
+const DEFAULT = {xp:0, stats:{}, sessions:0, topicDone:{}, maxCombo:0, dayStreak:0, lastDay:null, sound:true, slow:false, showText:true, typeMode:false};
+function load(){ try{ const r = localStorage.getItem(KEY); if(r) return Object.assign(JSON.parse(JSON.stringify(DEFAULT)), JSON.parse(r)); }catch(e){} return JSON.parse(JSON.stringify(DEFAULT)); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+let S = load();
+function st(id){ return S.stats[id] || {w:3, s:0, n:0}; }
+function record(id, ok){ const x = st(id); x.n++; if(ok){ x.s++; x.w = Math.max(1, x.w-1); } else { x.s = 0; x.w = Math.min(9, x.w+3); } S.stats[id] = x; }
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function markDay(){ const t = dayKey(); if(S.lastDay === t) return; const y = new Date(); y.setDate(y.getDate()-1); S.dayStreak = (S.lastDay === dayKey(y)) ? S.dayStreak+1 : 1; S.lastDay = t; }
+const RANKS = ['Anfänger','Zuhörer','Sprecher','Gesprächspartner','Plaudertasche','Redekünstler','Sprachprofi'];
+function level(xp){ let l = 1, need = 60, base = 0; while(xp >= base + need){ base += need; l++; need = Math.round(need*1.25); } return {l, cur:xp-base, need, rank:RANKS[Math.min(l-1, RANKS.length-1)]}; }
+
+/* ===================== LYD (effekter) ===================== */
+let actx = null;
+function beep(kind){
+  if(!S.sound) return;
+  try{
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = kind === 'ok' ? [660, 880] : kind === 'big' ? [523, 659, 784, 1047] : [300];
+    notes.forEach((f, i) => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; o.type = 'sine';
+      g.gain.setValueAtTime(.0001, actx.currentTime + i*.09); g.gain.exponentialRampToValueAtTime(.18, actx.currentTime + i*.09 + .02);
+      g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + i*.09 + .22); o.connect(g).connect(actx.destination); o.start(actx.currentTime + i*.09); o.stop(actx.currentTime + i*.09 + .25); });
+  }catch(e){}
+}
+function pop(e){ const d = document.createElement('div'); d.className = 'pop'; d.textContent = e; document.body.appendChild(d); setTimeout(() => d.remove(), 950); }
+
+/* ===================== TALE UT (partneren snakker tysk) ===================== */
+const TTS = window.speechSynthesis;
+let deVoice = null;
+function pickVoice(){ if(!TTS) return; const v = TTS.getVoices().filter(v => /^de(-|_|$)/i.test(v.lang));
+  deVoice = v.find(x => /de-DE/i.test(x.lang) && /anna|helena|google|petra|markus/i.test(x.name)) || v.find(x => /de-DE/i.test(x.lang)) || v[0] || null; }
+if(TTS){ pickVoice(); TTS.onvoiceschanged = pickVoice; }
+function say(text){
+  return new Promise(res => {
+    if(!TTS){ res(); return; }
+    try{
+      TTS.cancel();
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; if(deVoice) u.voice = deVoice; u.rate = S.slow ? .75 : .92;
+      let done = false; const fin = () => { if(!done){ done = true; res(); } };
+      u.onend = fin; u.onerror = fin; setTimeout(fin, 1500 + text.length*110);
+      TTS.speak(u);
+    }catch(e){ res(); }
+  });
+}
+
+/* ===================== TALE INN (talegjenkjenning) ===================== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+function listen(onLive){
+  return new Promise(resolve => {
+    if(!SR){ resolve({text:'', alts:[], error:'unsupported'}); return; }
+    if(TTS) TTS.cancel();
+    let finals = '', interim = '', alts = [], error = null, silence = null, ended = false;
+    const r = new SR(); rec = r;
+    r.lang = 'de-DE'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 3;
+    const stopSoon = ms => { clearTimeout(silence); silence = setTimeout(() => { try{ r.stop(); }catch(e){} }, ms); };
+    r.onresult = ev => {
+      finals = ''; interim = ''; alts = [];
+      for(let i = 0; i < ev.results.length; i++){
+        const res = ev.results[i];
+        if(res.isFinal){ finals += res[0].transcript + ' '; for(let k = 0; k < res.length; k++) alts.push(res[k].transcript); }
+        else interim += res[0].transcript + ' ';
+      }
+      onLive && onLive((finals + interim).trim());
+      stopSoon(1800);
+    };
+    r.onerror = ev => { error = ev.error; };
+    r.onend = () => {
+      if(ended) return; ended = true; clearTimeout(silence); clearTimeout(hard); rec = null;
+      const text = (finals + interim).trim();
+      resolve({text, alts: alts.length > 1 ? alts : [text], error: text ? null : (error || 'no-speech')});
+    };
+    const hard = setTimeout(() => { try{ r.stop(); }catch(e){} }, 15000);
+    try{ r.start(); }catch(e){ ended = true; resolve({text:'', alts:[], error:'start'}); }
+  });
+}
+function stopListening(){ if(rec){ try{ rec.stop(); }catch(e){} } }
+const MIC_ERR = {
+  'not-allowed':'Telefonen ga ikke lov til å bruke mikrofonen. På iPhone: gå til Innstillinger → Safari → Mikrofon og velg «Tillat». Sjekk også at Diktering er på (Innstillinger → Generelt → Tastatur → Diktering). Last siden på nytt etterpå.',
+  'service-not-allowed':'Talegjenkjenning er slått av. På iPhone: Innstillinger → Generelt → Tastatur → slå på «Diktering». Last siden på nytt.',
+  'no-speech':'Jeg hørte ingenting. Trykk på mikrofonen og snakk litt høyere.',
+  'audio-capture':'Fant ingen mikrofon.',
+  'network':'Talegjenkjenningen trenger nett. Sjekk at du er på nett.',
+  'unsupported':'Denne nettleseren kan ikke gjenkjenne tale. Bruk Safari på iPhone eller Chrome. Du kan skrive svaret i stedet.',
+  'start':'Mikrofonen startet ikke. Vent et øyeblikk og prøv igjen.',
+  'aborted':'Opptaket ble avbrutt. Prøv igjen.',
+};
+
+/* ===================== RETTING ===================== */
+const NUM = {eins:1,zwei:2,zwo:2,drei:3,vier:4,funf:5,sechs:6,sieben:7,acht:8,neun:9,zehn:10,elf:11,zwolf:12,dreizehn:13,vierzehn:14,funfzehn:15,sechzehn:16,siebzehn:17,achtzehn:18,neunzehn:19,zwanzig:20,einundzwanzig:21,zweiundzwanzig:22,dreiundzwanzig:23,vierundzwanzig:24,dreissig:30,vierzig:40,funfundvierzig:45,funfzig:50};
+function norm(s){
+  let t = String(s).toLowerCase().replace(/(\d{1,2})[:.](\d{2})/g, '$1 $2')
+    .replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+  t = t.split(' ').map(w => NUM[w] !== undefined ? String(NUM[w]) : w).join(' ');
+  t = t.replace(/\bein uhr\b/g, '1 uhr').replace(/\b(\d+) 00\b/g, '$1 uhr');
+  return ' ' + t + ' ';
+}
+function hits(text, alt){
+  const a = norm(alt).trim(); if(!a) return false;
+  if(text.includes(' ' + a + ' ')) return true;
+  return a.replace(/ /g,'').length >= 8 && text.replace(/ /g,'').includes(a.replace(/ /g,''));
+}
+// Ordstilling som høres: verbet på plass 2, og verbet sist etter «weil»
+const VERB = new Set(['ist','sind','war','waren','wird','werden','regnet','schneit','scheint','blitzt','donnert','habe','hab','hat','haben','hatte','hatten','steht','stehen','liegt','liegen','hangt','hangen','gibt','wohne','wohnen','wohnt','beginnt','fangt','endet','mag','mogen','magst','finde','findet','macht','mache','spiele','spielen','esse','essen','gehe','fahre','komme','lerne','sehe','kann','kannst','bin','rede','spreche','lese','trinke','sitze','liebe','gefallt','treffe','chille']);
+const SUBJ = new Set(['ich','du','er','sie','es','wir','ihr','mein','meine','das','der','die','man']);
+const FRONT = ['heute','morgen','gestern','dann','danach','am montag','am dienstag','am mittwoch','am donnerstag','am freitag','in der pause','in meinem zimmer','links neben der tur','rechts neben der tur','uber dem schreibtisch','neben dem schreibtisch','in der mitte','auf dem boden','auf dem schreibtisch','vor dem fernseher','in den sommerferien','in den ferien','am meer','im erdgeschoss','um \\d+ uhr','um halb \\d+'];
+function wordOrder(t){
+  const w = t.trim();
+  for(const f of FRONT){
+    const m = w.match(new RegExp('^' + f + ' (\\w+)'));
+    if(m && SUBJ.has(m[1])){ const fr = w.slice(0, m[0].length - m[1].length).trim();
+      return `Etter «${cap(fr)}» kommer verbet først, så den som gjør noe: «${cap(fr)} ist es …», «${cap(fr)} habe ich …».`; }
+  }
+  const i = w.indexOf('weil ');
+  if(i >= 0){
+    const seg = w.slice(i + 5).split(/ (und|aber|oder) /)[0].trim().split(' ');
+    if(seg.length >= 3 && SUBJ.has(seg[0]) && VERB.has(seg[1]) && !VERB.has(seg[seg.length-1]))
+      return `Etter «weil» skal verbet stå sist: «weil ${seg[0]} ${seg.slice(2).join(' ')} ${seg[1]}».`;
+  }
+  return null;
+}
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+function grade(task, alts){
+  let best = null;
+  for(const raw of alts){
+    const t = norm(raw);
+    const missing = task.krav.filter(k => { const n = k.alt.filter(a => hits(t, a)).length; return n < (k.min || 1); });
+    const order = (task.weil || task.type !== 'spor') ? wordOrder(t) : null;
+    const r = {raw, t, missing, order, ok: !missing.length};
+    if(!best || (r.ok && !best.ok) || (r.ok === best.ok && r.missing.length < best.missing.length) || (r.ok && best.ok && !r.order && best.order)) best = r;
+  }
+  return best || {raw:'', t:' ', missing:task.krav, order:null, ok:false};
+}
+
+/* ===================== KLOKKA ===================== */
+const ORD = ['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'];
+const NO_ORD = ['null','ett','to','tre','fire','fem','seks','sju','åtte','ni','ti','elleve','tolv'];
+function clockTask([h, m]){
+  const nx = h % 12 + 1, sayDe = m === 0 ? `Es ist ${h === 1 ? 'ein' : ORD[h]} Uhr.` : m === 30 ? `Es ist halb ${ORD[nx]}.` : m === 15 ? `Es ist Viertel nach ${ORD[h]}.` : `Es ist Viertel vor ${ORD[nx]}.`;
+  const hh = [h, h + 12], alt = [];
+  hh.forEach(x => { alt.push(m === 0 ? `${x} uhr` : `${x} uhr ${m}`, m === 0 ? `${x} uhr` : `${x} ${m}`); });
+  if(m === 30) alt.push(`halb ${nx}`);
+  if(m === 15) alt.push(`viertel nach ${h}`, `viertel nach ${h+12}`);
+  if(m === 45) alt.push(`viertel vor ${nx}`, `viertel vor ${nx+12}`);
+  const noTxt = m === 0 ? `klokka ${NO_ORD[h]}` : m === 30 ? `halv ${NO_ORD[nx]}` : m === 15 ? `kvart over ${NO_ORD[h]}` : `kvart på ${NO_ORD[nx]}`;
+  const tip = m === 30 ? `halb ${ORD[nx]} = halv ${NO_ORD[nx]}, akkurat som på norsk.` : m === 15 ? `kvart over = «Viertel nach».` : m === 45 ? `kvart på = «Viertel vor».` : `hel time = «… Uhr».`;
+  return {id:`k-${h}-${m}`, tema:'klokke', type:'bilde', kilde:'grunnord', scene:{klokke:[h, m]}, de:'Wie spät ist es?', no:'Hva er klokka?',
+    krav:[{alt, hint:`Klokka er ${noTxt}. ${tip}`}, {alt:['es ist','ist es'], hint:'Svar i hel setning: «Es ist …».'}], eks:[sayDe]};
+}
+function clockSVG(h, m){
+  const a = (m/60)*360, b = ((h%12)/12)*360 + (m/60)*30;
+  const hand = (deg, len, w, col) => { const r = (deg-90)*Math.PI/180; return `<line x1="60" y1="60" x2="${60+len*Math.cos(r)}" y2="${60+len*Math.sin(r)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`; };
+  let ticks = ''; for(let i = 1; i <= 12; i++){ const r = (i*30-90)*Math.PI/180; ticks += `<text x="${60+43*Math.cos(r)}" y="${60+43*Math.sin(r)+5}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${i}</text>`; }
+  return `<div class="it"><svg width="150" height="150" viewBox="0 0 120 120" role="img" aria-label="klokke"><circle cx="60" cy="60" r="56" fill="var(--card)" stroke="currentColor" stroke-width="3"/>${ticks}
+    ${hand(b, 28, 5, 'currentColor')}${hand(a, 42, 3, 'var(--mic)')}<circle cx="60" cy="60" r="4" fill="currentColor"/></svg>
+    <small>${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}</small></div>`;
+}
+const DESK = `<svg width="80" height="56" viewBox="0 0 80 56" aria-hidden="true"><rect x="4" y="10" width="72" height="9" rx="2" fill="#a0673a"/><rect x="8" y="19" width="6" height="34" fill="#7d4f2c"/><rect x="66" y="19" width="6" height="34" fill="#7d4f2c"/><rect x="46" y="19" width="18" height="18" fill="#8d5a33"/></svg>`;
+const item = ([e, lbl]) => `<div class="it">${/Schreibtisch/.test(lbl || '') ? DESK : `<span class="e">${e}</span>`}${lbl ? `<small>${esc(lbl)}</small>` : ''}</div>`;
+function sceneHTML(s){
+  if(!s) return '';
+  if(s.vaer) return `<div class="scene"><span class="wxt">${esc(s.tekst)}</span><span class="wx">${s.vaer}</span></div>`;
+  if(s.rad) return `<div class="scene">${s.rad.map(item).join('')}</div>`;
+  if(s.stabel) return `<div class="scene col">${s.stabel.map(item).join('')}</div>`;
+  if(s.gulv) return `<div class="scene" style="padding-bottom:40px">${s.gulv.map(([e]) => `<div class="it"><span class="e">${e}</span></div>`).join('')}<div class="floor"></div><small style="position:absolute;bottom:8px;color:var(--muted);font-weight:600">${esc(s.gulv[0][1])} · der Boden</small></div>`;
+  if(s.midt) return `<div class="scene"><div class="room"><span style="left:50%;top:6px;transform:translateX(-50%)">${s.midt[0]}</span><span style="left:12px;bottom:6px">🛏️</span><span style="right:12px;bottom:6px">🚪</span></div></div>`;
+  if(s.rom){ const pos = [['left:10px;bottom:6px'],['left:40%;top:10px'],['right:60px;bottom:6px'],['left:46%;top:60px'],['right:14px;top:10px'],['right:8px;bottom:6px']];
+    return `<div class="scene"><div class="room">${s.rom.map((e, i) => /🖥/.test(e) ? `<span style="${pos[i]};bottom:0;font-size:0">${DESK}</span>` : `<span style="${pos[i]}">${e}</span>`).join('')}</div></div>`; }
+  if(s.timeplan) return `<div class="scene"><div class="tp"><b>${esc(s.timeplan[0])}</b>${s.timeplan[1].map(f => `<div>${esc(f)}</div>`).join('')}</div></div>`;
+  if(s.fag) return `<div class="scene"><span class="wx">${s.fag[0]}</span><span style="font-size:50px">${s.fag[1]}</span></div>`;
+  if(s.klokke) return `<div class="scene">${clockSVG(...s.klokke)}</div>`;
+  return '';
+}
+
+/* ===================== OPPGAVER ===================== */
+const FAGNAVN = {mathe:['Mathe','matte'],mathematik:['Mathe','matte'],deutsch:['Deutsch','tysk'],englisch:['Englisch','engelsk'],norwegisch:['Norwegisch','norsk'],sport:['Sport','gym'],musik:['Musik','musikk'],kunst:['Kunst','kunst og håndverk'],naturwissenschaften:['Naturwissenschaften','naturfag'],naturkunde:['Naturkunde','naturfag'],geschichte:['Geschichte','historie'],erdkunde:['Erdkunde','geografi'],religion:['Religion','KRLE'],spanisch:['Spanisch','spansk'],franzosisch:['Französisch','fransk']};
+const ALL = [
+  ...C.svar.filter(x => !x.klokke).map(x => ({...x, type:'svar'})),
+  ...C.spor.map(x => ({...x, type:'spor'})),
+  ...C.bilder.map(x => ({...x, type:'bilde'})),
+  ...C.klokkeslett.map(clockTask),
+];
+const byId = id => ALL.find(x => x.id === id);
+const inTema = t => ALL.filter(x => x.tema === t);
+let CTX = {fag:'Sport', fagNo:'gym'};
+const fill = s => String(s).replace(/\{fag\}/g, CTX.fag).replace(/\{fagNo\}/g, CTX.fagNo);
+function pickWeighted(pool, n){
+  const out = []; let p = pool.slice();
+  while(out.length < n && p.length){
+    const tot = p.reduce((a, x) => a + st(x.id).w, 0); let r = Math.random()*tot, i = 0;
+    for(; i < p.length; i++){ r -= st(p[i].id).w; if(r <= 0) break; }
+    out.push(p[Math.min(i, p.length-1)]); p.splice(Math.min(i, p.length-1), 1);
+  }
+  // bytt oppgavetype ofte: unngå samme type tre ganger på rad
+  for(let i = 2; i < out.length; i++) if(out[i].type === out[i-1].type && out[i].type === out[i-2].type){ const j = out.findIndex((x, k) => k > i && x.type !== out[i].type); if(j > 0) [out[i], out[j]] = [out[j], out[i]]; }
+  return out;
+}
+function practiceQueue(tema){ return pickWeighted(inTema(tema), tema === 'klokke' ? 8 : 10); }
+// Prøvesamtale: som på prøven – svar, beskriv bilder og still spørsmål, tema for tema
+function examQueue(){
+  const take = (t, type, n) => pickWeighted(inTema(t).filter(x => x.type === type && x.id !== 'a-s1' && x.id !== 'a-s2'), n);
+  const part = (navn, list) => list.map(x => ({...x, del:navn}));
+  return [
+    ...part('Del 1 · Das Wetter', shuffle([...take('vaer','svar',2), ...take('vaer','bilde',1), ...take('vaer','spor',2)])),
+    ...part('Del 2 · Haus und Zimmer', shuffle([...take('hus','svar',2), ...take('hus','bilde',2), ...take('hus','spor',2)])),
+    ...part('Del 3 · Die Schule', [byId('a-s1'), ...shuffle([...take('skole','svar',1), ...take('skole','bilde',1), ...take('skole','spor',2), ...take('klokke','bilde',1), ...take('klokke','spor',1)])]),
+  ];
+}
+
+/* ===================== ØKT ===================== */
+let SES = null;
+// iPhone: lyd og tale må startes fra et trykk første gang
+function unlock(){
+  try{ if(TTS){ const u = new SpeechSynthesisUtterance(' '); u.volume = 0; TTS.speak(u); } }catch(e){}
+  try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if(actx.state === 'suspended') actx.resume(); }catch(e){}
+}
+function start(kind, tema){
+  unlock(); markDay(); save();
+  const q = kind === 'exam' ? examQueue() : practiceQueue(tema);
+  SES = {kind, tema, q, i:0, done:0, right:0, xp:0, combo:0, t0:Date.now(), retried:new Set(), firstTry:{}};
+  CTX = {fag:'Sport', fagNo:'gym'};
+  showTask();
+}
+function cur(){ return SES.q[SES.i]; }
+let STATE = {};
+function showTask(){
+  const t = cur(); if(!t){ finish(); return; }
+  STATE = {attempt:0, result:null, listening:false, heard:'', typing:S.typeMode || !SR};
+  render();
+  if(t.type !== 'spor') setTimeout(() => say(fill(t.de)), 350);
+}
+function render(){
+  const t = cur(), n = SES.q.length, pct = Math.round(SES.i / n * 100);
+  const mins = Math.floor((Date.now() - SES.t0)/60000);
+  const head = `<div class="sbar"><button class="icon" id="quit" aria-label="Avslutt">✕</button><div class="bar"><div style="width:${pct}%"></div></div>
+    <span class="combo ${SES.combo >= 3 ? 'on' : ''}">${SES.combo >= 2 ? '🔥' + SES.combo : (SES.i+1) + '/' + n}</span></div>
+    ${SES.kind === 'exam' ? `<div class="part"><span>${esc(t.del || '')}</span><span>⏱️ ${mins} min</span></div>` : ''}`;
+  let body = '';
+  if(t.type === 'spor'){
+    body = `<span class="label you">❓ Nå spør du</span>
+      <div class="task-no">${esc(t.no)}</div>
+      <p class="muted" style="margin:0 0 4px;font-size:15px">Still spørsmålet på tysk til partneren din.</p>`;
+  } else {
+    body = `<span class="label">${t.type === 'bilde' ? '🖼️ Se på bildet' : '🗣️ Partneren spør'}</span>
+      ${sceneHTML(t.scene)}
+      <div class="bubble"><span class="av">🧑‍🎓</span><span class="tx ${S.showText || STATE.reveal ? '' : 'hid'}" id="qtx">${esc(fill(t.de))}</span></div>
+      <div style="display:flex;gap:16px;margin-left:40px"><button class="mini" id="again">🔊 Hør igjen</button>${S.showText || STATE.reveal ? '' : '<button class="mini" id="reveal">👁️ Vis teksten</button>'}<button class="mini" id="nob">🇳🇴 Hva betyr det?</button></div>
+      <div class="noline" id="noline" ${STATE.showNo ? '' : 'hidden'}>${esc(fill(t.no))}</div>`;
+  }
+  const r = STATE.result;
+  const mic = (r && r.ok) ? '' : STATE.typing ? `<div class="typebox"><input id="typed" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Skriv på tysk …" lang="de"><button class="btn primary" id="check">Sjekk</button></div>
+      ${SR ? '<div style="text-align:center"><button class="mini" id="tomic">🎤 Snakk i stedet</button></div>' : ''}`
+    : `<div class="micwrap"><button class="mic ${STATE.listening ? 'on' : ''}" id="mic" aria-label="Snakk">${STATE.listening ? '⏹️' : '🎤'}</button>
+      <div class="miclbl">${STATE.listening ? 'Jeg lytter … trykk når du er ferdig' : r ? 'Trykk og prøv igjen' : 'Trykk og snakk tysk'}</div>
+      <div class="live" id="live">${STATE.listening ? '' : ''}</div>
+      <button class="mini" id="totype">⌨️ Skriv i stedet</button></div>`;
+  app.innerHTML = head + `<div class="card">${body}${mic}<div id="fb">${fbHTML()}</div></div>`;
+  wire();
+}
+function fbHTML(){
+  const r = STATE.result, t = cur(); if(!r) return STATE.err ? `<div class="warn">🎤 ${esc(STATE.err)}</div>` : '';
+  const heard = r.raw ? `<div>Jeg hørte: <span class="heard">«${esc(r.raw)}»</span></div>` : '';
+  const same = e => norm(e) === norm(r.raw || '');
+  const eks = (t.type === 'spor' ? [t.fasit] : (t.eks || [])).map(fill).filter(e => !(r.ok && same(e))).slice(0, 2);
+  const exHTML = eks.map((e, i) => `<div class="ex"><button data-say="${esc(e)}" aria-label="Hør">🔊</button><span>${esc(e)}</span></div>`).join('');
+  if(r.ok){
+    const partner = t.type === 'spor' ? `<div class="bubble" style="margin-top:12px"><span class="av">🧑‍🎓</span><span class="tx" style="font-size:19px">${esc(t.partner)}</span></div><div class="noline">${esc(t.partnerNo)}</div>` : '';
+    return `<div class="fb ${r.order ? 'near' : 'ok'}"><h3>${r.order ? '🟠 Nesten!' : ['✅ Super!','✅ Riktig!','✅ Sehr gut!','✅ Toll!'][Math.floor(Math.random()*4)]}</h3>${heard}
+      ${r.order ? `<p style="margin:6px 0 0">${esc(r.order)}</p>` : ''}
+      ${t.type === 'spor' ? '<p style="margin:8px 0 0">Partneren svarer:</p>' : `${exHTML ? `<p style="margin:8px 0 0" class="muted">Et annet godt svar:</p>${exHTML}` : ''}`}${partner}</div>
+      <div class="row"><button class="btn primary" id="next">Neste ➜</button></div>`;
+  }
+  return `<div class="fb ${r.missing.length < t.krav.length ? 'near' : 'bad'}"><h3>${r.missing.length < t.krav.length ? '💡 Nesten der' : '🤔 Ikke helt'}</h3>${heard}
+    <ul>${r.missing.map(k => `<li>${esc(fill(k.hint))}</li>`).join('')}</ul>
+    <p style="margin:10px 0 0">Si for eksempel:</p>${exHTML}
+    <p class="muted" style="font-size:14px;margin:8px 0 0">Hør eksempelet, og si det selv. Hørte telefonen feil? Prøv igjen litt saktere, eller skriv svaret.</p></div>
+    <div class="row"><button class="btn ghost" id="skip">Hopp over</button></div>`;
+}
+function wire(){
+  const on = (id, f) => { const e = document.getElementById(id); if(e) e.onclick = f; };
+  on('quit', () => { stopListening(); if(TTS) TTS.cancel(); if(SES.done) finish(); else home(); });
+  on('again', () => say(fill(cur().de)));
+  on('reveal', () => { STATE.reveal = true; render(); });
+  on('nob', () => { STATE.showNo = !STATE.showNo; document.getElementById('noline').hidden = !STATE.showNo; });
+  on('mic', micPressed);
+  on('totype', () => { stopListening(); STATE.typing = true; render(); const i = document.getElementById('typed'); i && i.focus(); });
+  on('tomic', () => { STATE.typing = false; render(); });
+  on('check', () => { const v = document.getElementById('typed').value.trim(); if(v) evaluate([v], v); });
+  const ti = document.getElementById('typed'); if(ti) ti.onkeydown = e => { if(e.key === 'Enter'){ e.preventDefault(); const v = ti.value.trim(); if(v) evaluate([v], v); } };
+  on('next', next);
+  on('skip', () => { if(!SES.firstTry[cur().id]) { record(cur().id, false); SES.firstTry[cur().id] = 'bad'; } requeue(); next(); });
+  document.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say));
+}
+async function micPressed(){
+  if(STATE.listening){ stopListening(); return; }
+  STATE.listening = true; STATE.err = null; STATE.result = null; render();
+  const live = () => document.getElementById('live');
+  const res = await listen(txt => { const l = live(); if(l) l.textContent = txt ? '«' + txt + '»' : ''; });
+  STATE.listening = false;
+  if(res.error && !res.text){ STATE.err = MIC_ERR[res.error] || ('Noe gikk galt med mikrofonen (' + res.error + '). Prøv igjen.'); render(); return; }
+  evaluate(res.alts.concat([res.text]), res.text);
+}
+function requeue(){ const t = cur(); if(!SES.retried.has(t.id)){ SES.retried.add(t.id); const pos = Math.min(SES.q.length, SES.i + 3 + Math.floor(Math.random()*2)); SES.q.splice(pos, 0, {...t, del:t.del}); } }
+function evaluate(alts, shown){
+  const t = cur(); STATE.attempt++;
+  const r = grade(t, alts); r.raw = r.raw || shown; STATE.result = r;
+  if(t.fanger === 'fag' && r.ok){ const f = Object.keys(FAGNAVN).find(k => hits(r.t, k)); if(f){ CTX.fag = FAGNAVN[f][0]; CTX.fagNo = FAGNAVN[f][1]; } }
+  if(r.ok){
+    const first = STATE.attempt === 1 && !SES.firstTry[t.id];
+    if(!SES.firstTry[t.id]){ record(t.id, first && !r.order); SES.firstTry[t.id] = first ? 'ok' : 'retry'; }
+    SES.combo = first ? SES.combo + 1 : 0; S.maxCombo = Math.max(S.maxCombo, SES.combo);
+    const gain = first ? (r.order ? 6 : 10 + Math.min(10, (SES.combo-1)*2)) : 4;
+    SES.xp += gain; S.xp += gain; SES.right += first ? 1 : 0; SES.done++;
+    if(r.order && !SES.retried.has(t.id)) requeue();
+    beep(SES.combo > 0 && SES.combo % 5 === 0 ? 'big' : 'ok');
+    if(SES.combo > 0 && SES.combo % 5 === 0) pop('🔥'); else if(first) pop('⭐');
+    save(); render();
+    if(t.type === 'spor') setTimeout(() => say(t.partner), 500);
+  } else {
+    if(STATE.attempt === 1 && !SES.firstTry[t.id]){ record(t.id, false); SES.firstTry[t.id] = 'bad'; requeue(); save(); }
+    SES.combo = 0; beep('bad'); render();
+  }
+}
+function next(){
+  if(TTS) TTS.cancel();
+  const t = cur();
+  // oppfølging: «Warum magst du …?» rett etter yndlingsfaget
+  if(t.neste && STATE.result && STATE.result.ok && SES.q[SES.i+1]?.id !== t.neste){ const f = byId(t.neste); if(f) SES.q.splice(SES.i+1, 0, {...f, del:t.del}); }
+  SES.i++; showTask();
+}
+function finish(){
+  if(TTS) TTS.cancel();
+  S.sessions++; if(SES.tema) S.topicDone[SES.tema] = (S.topicDone[SES.tema]||0) + 1; if(SES.kind === 'exam') S.topicDone.exam = (S.topicDone.exam||0) + 1;
+  markDay(); save(); beep('big');
+  const mins = Math.max(1, Math.round((Date.now() - SES.t0)/60000));
+  app.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:60px">${SES.right >= SES.done*0.8 ? '🏆' : '🎉'}</div>
+    <h2>${SES.kind === 'exam' ? 'Samtalen er ferdig!' : 'Bra jobba!'}</h2>
+    <div class="sum"><div><b>+${SES.xp}</b>XP</div><div><b>${SES.right}</b>riktig første gang</div><div><b>${mins}</b>min</div></div>
+    <p class="muted">${SES.kind === 'exam' ? 'På prøven varer samtalen ca. 10 minutter. Det du bommet på, kommer oftere neste gang.' : 'Det du bommet på, kommer oftere neste gang.'}</p>
+    <div class="row"><button class="btn primary" id="more">Én runde til 🔁</button><button class="btn ghost" id="home">Ferdig</button></div></div>`;
+  document.getElementById('more').onclick = () => start(SES.kind, SES.tema);
+  document.getElementById('home').onclick = home;
+}
+
+/* ===================== MIKROFONTEST ===================== */
+async function micTest(){
+  const box = document.getElementById('mtest');
+  box.innerHTML = '<div class="live">🎤 Si: «Guten Tag, ich heiße …»</div>';
+  const r = await listen(t => { box.innerHTML = `<div class="live">«${esc(t)}»</div>`; });
+  box.innerHTML = r.text ? `<div class="fb ok"><b>✅ Mikrofonen virker!</b><br>Jeg hørte: <span class="heard">«${esc(r.text)}»</span></div>`
+    : `<div class="warn">🎤 ${esc(MIC_ERR[r.error] || r.error)}</div>`;
+}
+
+/* ===================== FORSIDE ===================== */
+function home(){
+  if(TTS) TTS.cancel();
+  const L = level(S.xp);
+  const tp = C.temaer.map(t => { const its = inTema(t.id), ok = its.filter(x => st(x.id).s >= 1).length; return {...t, ok, all:its.length, gr:its.every(x => x.kilde === 'grunnord')}; });
+  app.innerHTML = `<header class="top"><div class="brand"><a class="icon" href="../" aria-label="Tilbake til tysk">←</a> 🎤 Sprechen!</div><span class="pill">Prøve uke 50</span></header>
+    <div class="card"><div class="lvl"><span class="lvlnum">Nivå ${L.l}</span><span class="rank">${L.rank}</span></div>
+      <div class="bar"><div style="width:${Math.round(L.cur/L.need*100)}%"></div></div>
+      <div class="pills"><span class="pill">⭐ ${S.xp} XP</span><span class="pill">🔁 ${S.sessions} økter</span>${S.dayStreak > 1 && S.lastDay ? `<span class="pill">📅 ${S.dayStreak} dager på rad</span>` : ''}${S.maxCombo >= 3 ? `<span class="pill">🔥 rekord ${S.maxCombo}</span>` : ''}</div>
+      <div class="medals">${tp.map(t => `<span class="medal ${t.ok === t.all ? '' : 'off'}">${t.ok === t.all ? '🏅' : '⚪'} ${esc(t.navn)}</span>`).join('')}</div></div>
+    ${SR ? '' : `<div class="warn">⚠️ Denne nettleseren kan ikke høre hva du sier. Åpne siden i <b>Safari</b> på iPhone (eller Chrome på PC). Du kan fortsatt øve ved å skrive.</div>`}
+    <button class="big-start" id="exam"><span class="em">💬</span><span><b>Prøvesamtale</b><small>Som på prøven: svar på spørsmål, beskriv bilder og spør partneren. Alle tre temaene (ca. 10 min).</small></span></button>
+    <h2 class="sec">Øv på ett tema (3–5 min)</h2>
+    <div class="grid">${tp.map(t => `<button class="topic" data-t="${t.id}"><span class="em">${t.e}</span><b>${esc(t.navn)}</b><small>${esc(t.desc)}</small>
+      ${t.gr ? '<span class="tag-gr">ikke fra boka ennå</span>' : ''}<div class="bar"><div style="width:${Math.round(t.ok/t.all*100)}%"></div></div></button>`).join('')}</div>
+    <h2 class="sec">Innstillinger</h2>
+    <div class="card" style="padding:6px 16px">
+      <div class="set"><span>👁️ Vis spørsmålet som tekst<br><small class="muted">Slå av for å øve på å lytte</small></span><button class="switch ${S.showText ? 'on' : ''}" data-s="showText" aria-label="Vis tekst"></button></div>
+      <div class="set"><span>🐢 Partneren snakker sakte</span><button class="switch ${S.slow ? 'on' : ''}" data-s="slow" aria-label="Sakte"></button></div>
+      <div class="set"><span>🔔 Lydeffekter</span><button class="switch ${S.sound ? 'on' : ''}" data-s="sound" aria-label="Lyd"></button></div>
+      <div class="set"><span>⌨️ Skriv i stedet for å snakke</span><button class="switch ${S.typeMode ? 'on' : ''}" data-s="typeMode" aria-label="Skriv"></button></div>
+      ${SR ? '<div class="set"><span>🎤 Test mikrofonen</span><button class="btn" id="mt" style="flex:none;min-height:40px;padding:8px 14px">Test</button></div><div id="mtest"></div>' : ''}
+    </div>
+    <details class="info"><summary>📱 Slik får du mikrofonen til å virke på iPhone</summary>
+      <ol><li>Bruk <b>Safari</b>.</li><li>Slå på diktering: Innstillinger → Generelt → Tastatur → <b>Diktering</b>.</li>
+      <li>Første gang spør telefonen om lov til å bruke mikrofonen og talegjenkjenning. Trykk <b>Tillat</b>.</li>
+      <li>Trykk på 🎤, snakk, og trykk igjen når du er ferdig (eller vent litt).</li>
+      <li>Virker det ikke fra et ikon på hjemskjermen? Åpne siden i Safari i stedet.</li></ol></details>
+    <footer>Været og huset er fra boka (Tysk 9). Skolen og klokka er grunnord som ikke er fra boka ennå.</footer>`;
+  document.getElementById('exam').onclick = () => start('exam');
+  document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => start('tema', b.dataset.t));
+  document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { S[b.dataset.s] = !S[b.dataset.s]; save(); home(); });
+  const mt = document.getElementById('mt'); if(mt) mt.onclick = micTest;
+}
+home();
+</script>
+</body>
+</html>

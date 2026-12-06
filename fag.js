@@ -15,6 +15,7 @@ const FAG = [
     {e:'🧠', navn:'Nervesystemet', desc:'Celler, fotosyntese og nervesystemet', type:'prove', url:'naturfag/eldre-tester/nervesystemet/', dato:'2026-10-16', eldre:true, key:'naturfag_v1'},
   ]},
   {id:'tysk', e:'🇩🇪', navn:'Tysk', apper:[
+    {e:'🎤', navn:'Muntlig prøve: Sprechen', desc:'Snakk tysk: været, huset og rommet, skolen og klokka', type:'prove', url:'tysk/uke50-muntlig/', dato:null, uke:'uke 50', key:'tysk_muntlig50_v1'},
     {e:'🏠', navn:'Mein Zimmer und mein Zuhause', desc:'Kapittel 3: rom, hus og eiendomsord', type:'prove', url:'tysk/uke46-mein-zuhause/', dato:null, uke:'uke 46', key:'tysk46_v1'},
     {e:'🌦️', navn:'Været, ferien og haben/sein', desc:'Kapittel 1–2', type:'prove', url:'tysk/eldre-tester/uke42-vaeret-og-ferien/', dato:'2026-10-12', eldre:true, key:'tyskTrening_v1'},
   ]},
