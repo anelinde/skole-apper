@@ -139,7 +139,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const shuffle = a => { a = a.slice(); for(let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
 
 /* ===================== LAGRING (samme format som de andre appene) ===================== */
-const DEFAULT = {xp:0, stats:{}, sessions:0, topicDone:{}, maxCombo:0, dayStreak:0, lastDay:null, sound:true, slow:false, showText:true, typeMode:false};
+const DEFAULT = {xp:0, stats:{}, sessions:0, topicDone:{}, maxCombo:0, dayStreak:0, lastDay:null, sound:true, slow:false, showText:true, typeMode:false, autoRead:true};
 function load(){ try{ const r = localStorage.getItem(KEY); if(r) return Object.assign(JSON.parse(JSON.stringify(DEFAULT)), JSON.parse(r)); }catch(e){} return JSON.parse(JSON.stringify(DEFAULT)); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 let S = load();
@@ -189,6 +189,8 @@ let rec = null;
 function listen(onLive){
   return new Promise(resolve => {
     if(!SR){ resolve({text:'', alts:[], error:'unsupported'}); return; }
+    // et gammelt opptak som henger igjen, stenger for det nye
+    if(rec){ try{ rec.onend = null; rec.abort(); }catch(e){} rec = null; }
     if(TTS && (TTS.speaking || TTS.pending)) TTS.cancel();
     // iPhone: lydeffektene kan holde på lyden, så mikrofonen ikke får inn noe
     try{ if(actx && actx.state === 'running') actx.suspend(); }catch(e){}
@@ -198,7 +200,10 @@ function listen(onLive){
     // continuous = true: iPhone stopper ellers ofte før han har begynt å snakke. Vi stopper selv etter en pause.
     r.lang = 'de-DE'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
     ['start','audiostart','soundstart','speechstart','speechend','audioend','nomatch'].forEach(n => { try{ r.addEventListener(n, () => log.push(n)); }catch(e){} });
-    const stopSoon = ms => { clearTimeout(silence); silence = setTimeout(() => { try{ r.stop(); }catch(e){} }, ms); };
+    // iPhone gir av og til aldri beskjed om at opptaket er slutt. Da avslutter vi selv.
+    const stopNow = () => { try{ r.stop(); }catch(e){} setTimeout(() => { if(!ended){ log.push('tvunget'); try{ r.abort(); }catch(e){} finish(); } }, 1200); };
+    r._stopNow = stopNow;
+    const stopSoon = ms => { clearTimeout(silence); silence = setTimeout(stopNow, ms); };
     r.onresult = ev => {
       finals = ''; interim = ''; alts = [];
       for(let i = 0; i < ev.results.length; i++){
@@ -211,17 +216,18 @@ function listen(onLive){
       stopSoon(2000);
     };
     r.onerror = ev => { error = ev.error; log.push('error:' + ev.error); };
-    r.onend = () => {
+    const finish = () => {
       if(ended) return; ended = true; clearTimeout(silence); clearTimeout(hard); rec = null; log.push('end');
       try{ if(actx && actx.state === 'suspended') actx.resume(); }catch(e){}
       const text = (finals + interim).trim();
       resolve({text, alts: alts.length > 1 ? alts : [text], error: text ? null : (error || 'no-speech'), log: log.join(' → ')});
     };
-    const hard = setTimeout(() => { try{ r.stop(); }catch(e){} }, 12000);
-    try{ r.start(); }catch(e){ ended = true; resolve({text:'', alts:[], error:'start'}); }
+    r.onend = finish;
+    const hard = setTimeout(stopNow, 12000);
+    try{ r.start(); }catch(e){ log.push('startfeil:' + e.name); clearTimeout(hard); ended = true; rec = null; resolve({text:'', alts:[], error:'start', log: log.join(' → ')}); }
   });
 }
-function stopListening(){ if(rec){ try{ rec.stop(); }catch(e){} } }
+function stopListening(){ if(rec){ if(rec._stopNow) rec._stopNow(); else try{ rec.stop(); }catch(e){} } }
 const MIC_ERR = {
   'not-allowed':'Telefonen ga ikke lov til å bruke mikrofonen. På iPhone: gå til Innstillinger → Safari → Mikrofon og velg «Tillat». Sjekk også at Diktering er på (Innstillinger → Generelt → Tastatur → Diktering). Last siden på nytt etterpå.',
   'service-not-allowed':'Talegjenkjenning er slått av. På iPhone: Innstillinger → Generelt → Tastatur → slå på «Diktering». Last siden på nytt.',
@@ -229,7 +235,7 @@ const MIC_ERR = {
   'audio-capture':'Fant ingen mikrofon.',
   'network':'Talegjenkjenningen trenger nett. Sjekk at du er på nett.',
   'unsupported':'Denne nettleseren kan ikke gjenkjenne tale. Bruk Safari på iPhone eller Chrome. Du kan skrive svaret i stedet.',
-  'start':'Mikrofonen startet ikke. Vent et øyeblikk og prøv igjen.',
+  'start':'Mikrofonen startet ikke. Vent to sekunder og trykk igjen.',
   'aborted':'Opptaket ble avbrutt. Prøv igjen.',
 };
 
@@ -374,7 +380,7 @@ function showTask(){
   const t = cur(); if(!t){ finish(); return; }
   STATE = {attempt:0, result:null, listening:false, heard:'', typing:S.typeMode || !SR};
   render();
-  if(t.type !== 'spor') setTimeout(() => say(fill(t.de)), 350);
+  if(t.type !== 'spor' && S.autoRead) setTimeout(() => say(fill(t.de)), 350);
 }
 function render(){
   const t = cur(), n = SES.q.length, pct = Math.round(SES.i / n * 100);
@@ -517,6 +523,7 @@ function home(){
     <h2 class="sec">Innstillinger</h2>
     <div class="card" style="padding:6px 16px">
       <div class="set"><span>👁️ Vis spørsmålet som tekst<br><small class="muted">Slå av for å øve på å lytte</small></span><button class="switch ${S.showText ? 'on' : ''}" data-s="showText" aria-label="Vis tekst"></button></div>
+      <div class="set"><span>🔊 Les spørsmålet høyt med en gang<br><small class="muted">Slå av hvis mikrofonen slutter å virke</small></span><button class="switch ${S.autoRead ? 'on' : ''}" data-s="autoRead" aria-label="Les høyt"></button></div>
       <div class="set"><span>🐢 Partneren snakker sakte</span><button class="switch ${S.slow ? 'on' : ''}" data-s="slow" aria-label="Sakte"></button></div>
       <div class="set"><span>🔔 Lydeffekter</span><button class="switch ${S.sound ? 'on' : ''}" data-s="sound" aria-label="Lyd"></button></div>
       <div class="set"><span>⌨️ Skriv i stedet for å snakke</span><button class="switch ${S.typeMode ? 'on' : ''}" data-s="typeMode" aria-label="Skriv"></button></div>
